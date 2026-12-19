@@ -5,6 +5,12 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC OFF)
 
+# Default to an optimized build when no configuration was requested (single
+# config generators such as MinGW Makefiles otherwise compile with no -O flag).
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+endif()
+
 # Usage: cmake -S . -B build -DCMAKE_PREFIX_PATH="E:/Qt/6.11.1/mingw_64"
 find_package(Qt6 REQUIRED COMPONENTS Core Network)
 
